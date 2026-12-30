@@ -14,8 +14,8 @@
   --gold-glow: rgba(212, 175, 122, 0.35);
   --shadow: rgba(45, 15, 24, 0.4);
   --radius: 12px;
-  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 }
 
 * {
@@ -73,6 +73,9 @@ body.reduce-motion *::after {
 
 .screen.active {
   display: flex;
+}
+#screen-cover.screen.active {
+  animation: none;
 }
 
 @keyframes fadeIn {
@@ -981,7 +984,7 @@ button { font: inherit; color: inherit; }
 .archive-filters::-webkit-scrollbar { display: none; }
 .archive-filters .chip {
   flex: none;
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -1084,7 +1087,7 @@ body.modal-open { overflow: hidden; }
   padding: 6px 14px;
   font-size: 13px;
   cursor: pointer;
-  min-height: 32px;
+  min-height: 40px;
 }
 
 .noscript { padding: 40px 20px; text-align: center; color: var(--champagne-light); }

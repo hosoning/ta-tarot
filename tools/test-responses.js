@@ -14,7 +14,8 @@ const {
   intentToTheme,
   THEME_TO_INTENT,
 } = require(path.join(dataDir, "intents.js"));
-const { getResponse, RESPONSES } = require(path.join(dataDir, "responses.js"));
+const fs = require("fs");
+const { getResponse, getResponseAsync, RESPONSES } = require(path.join(dataDir, "responses-loader.js"));
 
 const namedIntents = (INTENT_IDS || []).filter((id) => id !== "general");
 const ALL_INTENTS = INTENT_IDS || namedIntents.concat("general");
@@ -48,6 +49,12 @@ function cellTexts(cell) {
     .map((item) => (typeof item === "string" ? item : item && item.text))
     .filter(Boolean);
 }
+
+// ---------- split chunk files ----------
+const chunkDir = path.join(dataDir, "responses");
+const chunkFiles = fs.existsSync(chunkDir) ? fs.readdirSync(chunkDir).filter((f) => f.endsWith(".json")) : [];
+ok("split response chunks exist for all intents", chunkFiles.length === ALL_INTENTS.length, `${chunkFiles.length} vs ${ALL_INTENTS.length}`);
+ok("every split chunk is compact (< 60 KB)", chunkFiles.every((f) => fs.statSync(path.join(chunkDir, f)).size < 60 * 1024));
 
 // ---------- intent inventory ----------
 ok("named intent groups >= 68", namedIntents.length >= 68, `got ${namedIntents.length}`);

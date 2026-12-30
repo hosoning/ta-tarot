@@ -15,10 +15,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TA 有话对你说" />
   <title>TA 有话对你说</title>
-  <!-- 网络字体为可选增强：非阻塞加载，加载失败（如离线或网络受限）时自动使用系统中文字体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" media="print" onload="this.media='all'" />
+  <meta property="og:title" content="TA 有话对你说" />
+  <meta property="og:description" content="抽一张塔罗牌，听一听来自 TA 的传讯。" />
+  <meta property="og:image" content="icons/icon-512.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -39,7 +38,7 @@
 
     <!-- 名字设置 -->
     <section id="screen-setup" class="screen" aria-labelledby="setup-title">
-      <button type="button" class="btn-back" data-back aria-label="返回">‹ 返回</button>
+      <button type="button" class="btn-back" data-back><span aria-hidden="true">‹</span> 返回</button>
       <h2 class="page-title" id="setup-title" tabindex="-1">你们的名字</h2>
       <p class="page-desc">可以随时修改，不需要真实姓名。记录只会保存在你的设备上。</p>
       <div class="input-group">
@@ -83,7 +82,7 @@
 
     <!-- 抽牌 -->
     <section id="screen-draw" class="screen" aria-labelledby="draw-title">
-      <button type="button" class="btn-back" data-back aria-label="返回重新选择">‹ 返回</button>
+      <button type="button" class="btn-back" data-back><span aria-hidden="true">‹</span> 返回</button>
       <h2 class="sr-only" id="draw-title" tabindex="-1">抽牌</h2>
       <div class="draw-stage">
         <button type="button" class="card-back" id="card-back" aria-label="点击牌背开始抽牌"></button>
@@ -216,10 +215,10 @@
 
   <noscript><p class="noscript">请开启 JavaScript 以使用本站。</p></noscript>
 
-  <script src="data/tarot-cards.js"></script>
-  <script src="data/themes.js"></script>
-  <script src="data/intents.js"></script>
-  <script src="data/responses.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="data/tarot-cards.js"></script>
+  <script defer src="data/themes.js"></script>
+  <script defer src="data/intents.js"></script>
+  <script defer src="data/responses-loader.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

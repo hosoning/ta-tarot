@@ -309,6 +309,9 @@
         grid.classList.remove("need-select");
         $("free-question-area").classList.toggle("hidden", state.themeId !== "free");
         $("specific-question-area").classList.toggle("hidden", state.themeId === "free");
+        if (typeof preloadIntent === "function" && typeof resolveIntent === "function") {
+          preloadIntent(resolveIntent(state.themeId, ""));
+        }
       });
     });
     $("free-question-area").classList.toggle("hidden", state.themeId !== "free");
@@ -368,8 +371,15 @@
   function startDraw(themeId) {
     // 先抽好结果（禁止根据答案反选）
     const { card, isReversed } = drawCard();
-    const response = getResponse(themeId, card, isReversed, state.toneId, state.customQuestion);
-    state.currentDraw = { card, isReversed, response, themeId, timestamp: Date.now(), saved: false };
+    const responsePromise = typeof getResponseAsync === "function"
+      ? getResponseAsync(themeId, card, isReversed, state.toneId, state.customQuestion)
+      : Promise.resolve(getResponse(themeId, card, isReversed, state.toneId, state.customQuestion));
+    state.currentDraw = { card, isReversed, response: null, responsePromise, themeId, timestamp: Date.now(), saved: false };
+    responsePromise.then((txt) => {
+      if (state.currentDraw && state.currentDraw.responsePromise === responsePromise) {
+        state.currentDraw.response = txt;
+      }
+    });
     state.lastRecordId = null;
 
     showScreen("draw");
@@ -431,9 +441,19 @@
     };
   }
 
-  function showResult() {
+  async function showResult() {
     const d = state.currentDraw;
     if (!d) return;
+    if (!d.response && d.responsePromise) {
+      const btnReveal = $("btn-reveal");
+      const origText = btnReveal ? btnReveal.textContent : "";
+      if (btnReveal) { btnReveal.disabled = true; btnReveal.textContent = "正在读取传讯……"; }
+      try {
+        d.response = await d.responsePromise;
+      } finally {
+        if (btnReveal) { btnReveal.disabled = false; btnReveal.textContent = origText; }
+      }
+    }
     const record = buildRecord(d);
     renderResult(record);
     showScreen("result");
