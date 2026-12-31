@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "1.3.0";
+  const APP_VERSION = "1.4.1";
 
   // ========== 状态 ==========
   const state = {
@@ -966,6 +966,22 @@
           });
         });
       }).catch((err) => console.warn("SW 注册失败", err));
+
+      // 页面加载完成后，在后台保存全部回答，保证离线时仍按问题回答
+      const requestOfflineCache = () => {
+        if (!navigator.onLine) return;
+        navigator.serviceWorker.ready.then((reg) => {
+          if (reg.active) reg.active.postMessage({ type: "CACHE_OFFLINE_RESPONSES" });
+        }).catch((err) => console.warn("离线内容缓存失败", err));
+      };
+      setTimeout(() => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(requestOfflineCache, { timeout: 3000 });
+        } else {
+          requestOfflineCache();
+        }
+      }, 3000);
+      window.addEventListener("online", requestOfflineCache);
 
       let reloading = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {

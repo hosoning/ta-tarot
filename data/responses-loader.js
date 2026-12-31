@@ -1,7 +1,7 @@
 /**
- * 传讯文案按意图分片加载器（v1.4.0）
+ * 传讯文案按意图分片加载器（v1.4.1）
  * 文案按 71 个细意图拆分为 data/responses/<intent>.json（每片约 26–46 KB），
- * 首屏零加载，选主题/输问题时预取，抽牌时读取，Service Worker 自动缓存并预置 general.json 离线兜底。
+ * 首屏零加载，选主题/输问题时预取，抽牌时读取，Service Worker 在首屏打开后于后台缓存全部回答，general.json 仅用于内容尚未缓存时的离线兜底。
  */
 const THEME_TO_INTENT_FALLBACK = {
   missing: "miss",
